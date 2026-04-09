@@ -1,4 +1,4 @@
-# Rugby-stats3import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { initializeApp } from 'firebase/app';
 import { 
   getFirestore, 
@@ -33,7 +33,8 @@ import {
   Users,
   Search,
   UserPlus,
-  User
+  User,
+  ChevronRight
 } from 'lucide-react';
 
 // --- Firebase Configuration ---
@@ -50,7 +51,8 @@ const TEAMS = {
     color: 'bg-blue-600', 
     text: 'text-blue-600', 
     border: 'border-blue-600',
-    hover: 'hover:bg-blue-700'
+    hover: 'hover:bg-blue-700',
+    nickname: 'Blou Treine'
   },
   MAGALIES: { 
     id: 'magalies', 
@@ -58,7 +60,8 @@ const TEAMS = {
     color: 'bg-green-600', 
     text: 'text-green-600', 
     border: 'border-green-600',
-    hover: 'hover:bg-green-700'
+    hover: 'hover:bg-green-700',
+    nickname: 'Groen Masjiene'
   }
 };
 
@@ -110,7 +113,7 @@ export default function App() {
         if (!name) return;
         if (!stats[name]) stats[name] = { name, tries: 0, extraPoints: 0, totalPoints: 0, matchesPlayed: 0 };
         stats[name].tries += parseInt(s.tries || 0);
-        stats[name].extraPoints += parseInt(s.points || 0); // Conversions/Penalties
+        stats[name].extraPoints += parseInt(s.points || 0); 
         stats[name].totalPoints += (parseInt(s.tries || 0) * 5) + parseInt(s.points || 0);
         stats[name].matchesPlayed += 1;
       });
@@ -158,8 +161,8 @@ export default function App() {
             <div className="bg-white p-4 rounded-full shadow-lg mb-4">
               <Trophy className="w-12 h-12 text-yellow-500" />
             </div>
-            <h1 className="text-4xl font-bold text-slate-800 tracking-tight">Rugby Stats3</h1>
-            <p className="text-slate-500 mt-2">Kies jou span om te begin</p>
+            <h1 className="text-4xl font-black text-slate-800 tracking-tight">Rugby Stats3</h1>
+            <p className="text-slate-500 mt-2 font-medium">Kies jou span om te begin</p>
           </div>
 
           <div className="grid gap-4 w-full">
@@ -168,10 +171,10 @@ export default function App() {
               className="group bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-all border-l-8 border-blue-600 flex items-center justify-between"
             >
               <div className="text-left">
-                <h2 className="text-xl font-bold text-blue-600">Laerskool Die Poort</h2>
-                <p className="text-slate-400 text-sm">Blou Treine (Divan)</p>
+                <h2 className="text-xl font-black text-blue-600 uppercase">Die Poort</h2>
+                <p className="text-slate-400 text-sm font-bold tracking-wide">BLOU TREINE (Divan)</p>
               </div>
-              <ChevronLeft className="w-6 h-6 rotate-180 text-blue-600" />
+              <ChevronRight className="w-6 h-6 text-blue-600" />
             </button>
 
             <button 
@@ -179,14 +182,16 @@ export default function App() {
               className="group bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-all border-l-8 border-green-600 flex items-center justify-between"
             >
               <div className="text-left">
-                <h2 className="text-xl font-bold text-green-600">Laerskool Magalieskruin</h2>
-                <p className="text-slate-400 text-sm">Groen Masjiene (Liam)</p>
+                <h2 className="text-xl font-black text-green-600 uppercase">Magalieskruin</h2>
+                <p className="text-slate-400 text-sm font-bold tracking-wide">GROEN MASJIENE (Liam)</p>
               </div>
-              <ChevronLeft className="w-6 h-6 rotate-180 text-green-600" />
+              <ChevronRight className="w-6 h-6 text-green-600" />
             </button>
           </div>
           
-          <p className="text-xs text-slate-400 italic">Real-time sync between Kameeldrift and the field</p>
+          <div className="pt-8">
+            <p className="text-[10px] text-slate-400 font-black uppercase tracking-[0.2em]">Kameeldrift East • Pretoria</p>
+          </div>
         </div>
       </div>
     );
@@ -199,7 +204,10 @@ export default function App() {
           <button onClick={() => setSelectedTeam(null)} className="p-1 hover:bg-white/20 rounded-lg">
             <Home className="w-6 h-6" />
           </button>
-          <h1 className="text-lg font-bold truncate">{selectedTeam.name}</h1>
+          <div className="text-center">
+            <h1 className="text-sm font-black uppercase tracking-widest">{selectedTeam.name}</h1>
+            <p className="text-[10px] font-bold opacity-80 uppercase">{selectedTeam.nickname}</p>
+          </div>
           <div className="w-8"></div>
         </div>
       </header>
@@ -257,79 +265,85 @@ function Dashboard({ team, matches, setView, playerStats }) {
   return (
     <div className="space-y-6">
       <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-        <h2 className="text-xl font-bold text-slate-800 mb-4">Season Overview</h2>
+        <h2 className="text-xl font-black text-slate-800 mb-4 uppercase tracking-tight">Season Overview</h2>
         <div className="grid grid-cols-3 gap-4">
           <div className="text-center">
-            <div className={`text-2xl font-black ${team.text}`}>{matches.length}</div>
-            <div className="text-[10px] text-slate-500 uppercase font-bold">Played</div>
+            <div className={`text-3xl font-black ${team.text}`}>{matches.length}</div>
+            <div className="text-[10px] text-slate-500 uppercase font-black tracking-wider">Played</div>
           </div>
           <div className="text-center">
-            <div className="text-2xl font-black text-green-600">{wins}</div>
-            <div className="text-[10px] text-slate-500 uppercase font-bold">Wins</div>
+            <div className="text-3xl font-black text-green-600">{wins}</div>
+            <div className="text-[10px] text-slate-500 uppercase font-black tracking-wider">Wins</div>
           </div>
           <div className="text-center">
-            <div className="text-2xl font-black text-slate-400">{matches.length - wins}</div>
-            <div className="text-[10px] text-slate-500 uppercase font-bold">Other</div>
+            <div className="text-3xl font-black text-slate-300">{matches.length - wins}</div>
+            <div className="text-[10px] text-slate-500 uppercase font-black tracking-wider">Loss/Draw</div>
           </div>
         </div>
       </div>
 
       {topScorer && (
-        <div className={`bg-gradient-to-r ${team.id === 'poort' ? 'from-blue-600 to-blue-400' : 'from-green-600 to-green-400'} rounded-2xl p-6 text-white shadow-lg`}>
-          <div className="flex justify-between items-center">
+        <div className={`bg-gradient-to-br ${team.id === 'poort' ? 'from-blue-700 to-blue-500' : 'from-green-700 to-green-500'} rounded-3xl p-6 text-white shadow-xl relative overflow-hidden`}>
+          <div className="relative z-10 flex justify-between items-center">
             <div>
-              <p className="text-blue-100 text-xs font-bold uppercase tracking-wider">Top Scorer</p>
-              <h3 className="text-2xl font-black">{topScorer.name}</h3>
-              <p className="text-sm opacity-90">{topScorer.totalPoints} Points • {topScorer.tries} Tries</p>
+              <p className="text-white/70 text-[10px] font-black uppercase tracking-[0.2em] mb-1">Top Scorer</p>
+              <h3 className="text-3xl font-black tracking-tight">{topScorer.name}</h3>
+              <div className="flex gap-4 mt-2">
+                <div className="bg-white/20 px-3 py-1 rounded-full text-xs font-bold">{topScorer.totalPoints} Points</div>
+                <div className="bg-white/20 px-3 py-1 rounded-full text-xs font-bold">{topScorer.tries} Tries</div>
+              </div>
             </div>
-            <Trophy className="w-12 h-12 opacity-30" />
+            <Trophy className="w-16 h-16 opacity-20 absolute -right-2 top-0" />
           </div>
         </div>
       )}
 
       {lastMatch ? (
         <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-          <div className="flex justify-between items-center mb-4">
-            <h3 className="font-bold text-slate-800">Latest Match</h3>
-            <span className="text-[10px] bg-slate-100 text-slate-500 px-3 py-1 rounded-full font-bold">{lastMatch.date}</span>
+          <div className="flex justify-between items-center mb-6">
+            <h3 className="font-black text-slate-800 uppercase text-sm tracking-widest">Latest Result</h3>
+            <span className="text-[10px] bg-slate-100 text-slate-500 px-3 py-1 rounded-full font-black uppercase tracking-wider">{lastMatch.date}</span>
           </div>
           <div className="flex items-center justify-around py-4">
             <div className="text-center flex-1">
-              <div className={`w-14 h-14 ${team.color} rounded-2xl mx-auto flex items-center justify-center text-white font-bold mb-2 shadow-sm`}>
+              <div className={`w-16 h-16 ${team.color} rounded-2xl mx-auto flex items-center justify-center text-white font-black text-xl mb-3 shadow-lg`}>
                 {team.id === 'poort' ? 'P' : 'M'}
               </div>
-              <p className="text-xs font-bold truncate">OURS</p>
+              <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">OURS</p>
             </div>
-            <div className="text-4xl font-black text-slate-800 flex gap-2">
+            <div className="text-5xl font-black text-slate-800 flex gap-4">
               <span>{lastMatch.ourScore}</span>
-              <span className="text-slate-300">-</span>
+              <span className="text-slate-200">-</span>
               <span>{lastMatch.opponentScore}</span>
             </div>
             <div className="text-center flex-1">
-              <div className="w-14 h-14 bg-slate-100 border border-slate-200 rounded-2xl mx-auto flex items-center justify-center text-slate-400 font-bold mb-2">
-                {lastMatch.opponent?.charAt(0) || 'O'}
+              <div className="w-16 h-16 bg-slate-50 border border-slate-100 rounded-2xl mx-auto flex items-center justify-center text-slate-300 font-black text-xl mb-3 shadow-inner">
+                {lastMatch.opponent?.charAt(0).toUpperCase() || 'O'}
               </div>
-              <p className="text-xs font-bold truncate uppercase">{lastMatch.opponent}</p>
+              <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest truncate">{lastMatch.opponent}</p>
             </div>
           </div>
-          <div className="mt-4 pt-4 border-t border-slate-100">
-             <div className="flex flex-wrap gap-2">
-               {lastMatch.scorers?.map((s, i) => (
-                 <span key={i} className="text-[10px] bg-slate-100 px-2 py-1 rounded-md text-slate-600 font-medium">
-                   {s.name} ({s.tries}T)
-                 </span>
-               ))}
-             </div>
-          </div>
+          {lastMatch.scorers?.length > 0 && (
+            <div className="mt-8 pt-6 border-t border-slate-50">
+              <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 text-center">Match Scorers</p>
+              <div className="flex flex-wrap justify-center gap-2">
+                {lastMatch.scorers.map((s, i) => (
+                  <span key={i} className="text-[10px] font-black bg-slate-100 px-3 py-1.5 rounded-lg text-slate-600 uppercase tracking-wide">
+                    {s.name} <span className="ml-1 opacity-50">({s.tries}T)</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       ) : (
-        <div className="text-center py-12 bg-white rounded-2xl border-2 border-dashed border-slate-200">
-          <p className="text-slate-400">No match records yet.</p>
+        <div className="text-center py-20 bg-white rounded-3xl border-2 border-dashed border-slate-200">
+          <p className="text-slate-400 font-bold uppercase text-xs tracking-widest">Geen wedstryde gevind nie</p>
           <button 
             onClick={() => setView('entry')}
-            className={`mt-4 inline-flex items-center gap-2 ${team.color} text-white px-6 py-2 rounded-xl font-bold text-sm shadow-md`}
+            className={`mt-6 inline-flex items-center gap-2 ${team.color} text-white px-8 py-3 rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl`}
           >
-            <Plus className="w-4 h-4" /> Add Match
+            <Plus className="w-4 h-4" /> Voeg Wedstryd By
           </button>
         </div>
       )}
@@ -371,84 +385,87 @@ function MatchEntryForm({ team, onSave, initialData, onCancel }) {
 
   return (
     <div className="space-y-4 pb-12">
-      <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-6 shadow-xl space-y-6 border border-slate-100">
+      <form onSubmit={handleSubmit} className="bg-white rounded-3xl p-6 shadow-2xl space-y-8 border border-slate-100">
         <div className="flex justify-between items-center">
-          <h2 className="text-2xl font-black text-slate-800">{initialData ? 'Update Match' : 'New Match Result'}</h2>
-          <button type="button" onClick={onCancel} className="bg-slate-100 p-2 rounded-full text-slate-500">
-            <X className="w-5 h-5" />
+          <h2 className="text-2xl font-black text-slate-800 uppercase tracking-tight">{initialData ? 'Wysig Wedstryd' : 'Nuwe Uitslag'}</h2>
+          <button type="button" onClick={onCancel} className="bg-slate-50 p-3 rounded-full text-slate-400 hover:text-red-500 transition-colors">
+            <X className="w-6 h-6" />
           </button>
         </div>
 
-        <div className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-xs font-black text-slate-500 uppercase mb-1">Opponent</label>
-              <input required className="w-full p-3 bg-slate-50 rounded-xl border-none focus:ring-2 focus:ring-blue-500 outline-none font-semibold" placeholder="Opponent Name" value={formData.opponent} onChange={e => setFormData({...formData, opponent: e.target.value})} />
+              <label className="block text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-2 ml-1">Teenstander</label>
+              <input required className="w-full p-4 bg-slate-50 rounded-2xl border-none focus:ring-4 focus:ring-blue-100 outline-none font-black text-slate-800" placeholder="Naam van Skool" value={formData.opponent} onChange={e => setFormData({...formData, opponent: e.target.value})} />
             </div>
             <div>
-              <label className="block text-xs font-black text-slate-500 uppercase mb-1">Match Date</label>
-              <input required type="date" className="w-full p-3 bg-slate-50 rounded-xl border-none outline-none font-semibold" value={formData.date} onChange={e => setFormData({...formData, date: e.target.value})} />
+              <label className="block text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-2 ml-1">Datum</label>
+              <input required type="date" className="w-full p-4 bg-slate-50 rounded-2xl border-none outline-none font-black text-slate-800" value={formData.date} onChange={e => setFormData({...formData, date: e.target.value})} />
             </div>
           </div>
 
-          <div className="bg-slate-50 p-4 rounded-2xl flex items-center justify-between gap-4">
-            <div className="flex-1 text-center">
-              <label className="block text-[10px] font-black text-slate-400 uppercase mb-1">Our Score</label>
-              <input type="number" className="w-full text-center text-3xl font-black bg-transparent outline-none text-slate-800" value={formData.ourScore} onChange={e => setFormData({...formData, ourScore: e.target.value})} />
-            </div>
-            <div className="text-2xl font-black text-slate-200 mt-4">-</div>
-            <div className="flex-1 text-center">
-              <label className="block text-[10px] font-black text-slate-400 uppercase mb-1">Opponent Score</label>
-              <input type="number" className="w-full text-center text-3xl font-black bg-transparent outline-none text-slate-800" value={formData.opponentScore} onChange={e => setFormData({...formData, opponentScore: e.target.value})} />
+          <div className="bg-slate-900 rounded-[2.5rem] p-8 text-white">
+            <p className="text-center text-[10px] font-black tracking-[0.3em] text-white/40 mb-6 uppercase">Big Table Scoreboard</p>
+            <div className="flex items-center justify-between gap-8">
+              <div className="flex-1 text-center">
+                <label className="block text-[10px] font-black text-white/40 uppercase mb-2 tracking-widest">ONS</label>
+                <input type="number" className="w-full text-center text-6xl font-black bg-transparent outline-none text-white border-b-4 border-white/10 focus:border-white/40 pb-2" value={formData.ourScore} onChange={e => setFormData({...formData, ourScore: e.target.value})} />
+              </div>
+              <div className="text-4xl font-black text-white/20 mt-6">-</div>
+              <div className="flex-1 text-center">
+                <label className="block text-[10px] font-black text-white/40 uppercase mb-2 tracking-widest">HULLE</label>
+                <input type="number" className="w-full text-center text-6xl font-black bg-transparent outline-none text-white border-b-4 border-white/10 focus:border-white/40 pb-2" value={formData.opponentScore} onChange={e => setFormData({...formData, opponentScore: e.target.value})} />
+              </div>
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-black text-slate-500 uppercase mb-2">Location</label>
-            <input className="w-full p-3 bg-slate-50 rounded-xl border-none outline-none font-semibold" placeholder="e.g. Home, Away, School Name" value={formData.location} onChange={e => setFormData({...formData, location: e.target.value})} />
+            <label className="block text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-2 ml-1">Plek / Location</label>
+            <input className="w-full p-4 bg-slate-50 rounded-2xl border-none outline-none font-black text-slate-800" placeholder="Pretoria, Tuis, Weg, ens." value={formData.location} onChange={e => setFormData({...formData, location: e.target.value})} />
           </div>
 
-          <div className="pt-4 border-t border-slate-100">
-            <h3 className="text-sm font-black text-slate-800 uppercase mb-4 flex items-center gap-2">
-              <User className="w-4 h-4" /> Match Scorers
+          <div className="pt-6 border-t border-slate-100">
+            <h3 className="text-xs font-black text-slate-800 uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
+              <User className="w-4 h-4" /> Speler Statistieke
             </h3>
             
-            <div className="space-y-3 mb-4">
+            <div className="space-y-3 mb-6">
               {formData.scorers.map((s, idx) => (
-                <div key={idx} className="flex items-center justify-between bg-white border border-slate-100 p-3 rounded-xl shadow-sm">
+                <div key={idx} className="flex items-center justify-between bg-white border-2 border-slate-50 p-4 rounded-2xl shadow-sm">
                   <div>
-                    <span className="font-bold text-slate-800">{s.name}</span>
-                    <p className="text-[10px] text-slate-400 font-bold uppercase">{s.tries} Tries • {s.points} Extra Points</p>
+                    <span className="font-black text-slate-800 uppercase text-sm tracking-wide">{s.name}</span>
+                    <p className="text-[10px] text-slate-400 font-black uppercase tracking-widest mt-0.5">{s.tries} Tries • {s.points} Ekstra Punte</p>
                   </div>
-                  <button type="button" onClick={() => removeScorer(idx)} className="text-red-400 p-1">
-                    <Trash2 className="w-4 h-4" />
+                  <button type="button" onClick={() => removeScorer(idx)} className="text-slate-300 hover:text-red-500 p-2 transition-colors">
+                    <Trash2 className="w-5 h-5" />
                   </button>
                 </div>
               ))}
             </div>
 
-            <div className="bg-slate-50 p-3 rounded-2xl flex gap-2 items-end">
-              <div className="flex-[2]">
-                <label className="block text-[9px] font-black text-slate-400 uppercase mb-1 pl-1">Name</label>
-                <input className="w-full p-2 bg-white rounded-lg border-none text-sm font-bold" placeholder="Player Name" value={newScorer.name} onChange={e => setNewScorer({...newScorer, name: e.target.value})} />
+            <div className="bg-slate-50 p-4 rounded-3xl flex flex-wrap gap-3 items-end">
+              <div className="flex-[2] min-w-[150px]">
+                <label className="block text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1.5 ml-1">Speler Naam</label>
+                <input className="w-full p-3 bg-white rounded-xl border-none text-sm font-black text-slate-800" placeholder="Bv. Liam" value={newScorer.name} onChange={e => setNewScorer({...newScorer, name: e.target.value})} />
               </div>
-              <div className="flex-1">
-                <label className="block text-[9px] font-black text-slate-400 uppercase mb-1 text-center">Tries</label>
-                <input type="number" className="w-full p-2 bg-white rounded-lg border-none text-sm text-center font-bold" value={newScorer.tries} onChange={e => setNewScorer({...newScorer, tries: e.target.value})} />
+              <div className="flex-1 min-w-[60px]">
+                <label className="block text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1.5 text-center">Drieë</label>
+                <input type="number" className="w-full p-3 bg-white rounded-xl border-none text-sm text-center font-black text-slate-800" value={newScorer.tries} onChange={e => setNewScorer({...newScorer, tries: e.target.value})} />
               </div>
-              <div className="flex-1">
-                <label className="block text-[9px] font-black text-slate-400 uppercase mb-1 text-center">Other Pts</label>
-                <input type="number" className="w-full p-2 bg-white rounded-lg border-none text-sm text-center font-bold" value={newScorer.points} onChange={e => setNewScorer({...newScorer, points: e.target.value})} />
+              <div className="flex-1 min-w-[60px]">
+                <label className="block text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1.5 text-center">Punte</label>
+                <input type="number" className="w-full p-3 bg-white rounded-xl border-none text-sm text-center font-black text-slate-800" value={newScorer.points} onChange={e => setNewScorer({...newScorer, points: e.target.value})} />
               </div>
-              <button type="button" onClick={addScorer} className={`${team.color} text-white p-2.5 rounded-lg shadow-md`}>
+              <button type="button" onClick={addScorer} className={`${team.color} text-white p-3.5 rounded-xl shadow-lg active:scale-95 transition-transform`}>
                 <UserPlus className="w-5 h-5" />
               </button>
             </div>
           </div>
         </div>
 
-        <button type="submit" className={`w-full py-4 rounded-2xl text-white font-black text-lg shadow-xl transition-all active:scale-95 ${team.color}`}>
-          {initialData ? 'UPDATE RECORD' : 'SAVE MATCH RECORD'}
+        <button type="submit" className={`w-full py-5 rounded-3xl text-white font-black text-sm uppercase tracking-[0.3em] shadow-2xl transition-all active:scale-95 ${team.color}`}>
+          {initialData ? 'OPDATEER' : 'STOOR UITSLAG'}
         </button>
       </form>
     </div>
@@ -464,10 +481,10 @@ function MatchHistory({ matches, team, onEdit, onDelete, searchTerm, setSearchTe
   return (
     <div className="space-y-4">
       <div className="relative">
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
+        <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
         <input 
-          className="w-full pl-12 pr-4 py-4 rounded-2xl bg-white border border-slate-100 shadow-sm outline-none focus:ring-2 focus:ring-blue-500 font-medium"
-          placeholder="Search matches..."
+          className="w-full pl-14 pr-6 py-5 rounded-[2rem] bg-white border-2 border-slate-50 shadow-sm outline-none focus:ring-4 focus:ring-blue-50 font-black text-sm uppercase tracking-wider"
+          placeholder="Soek wedstryde..."
           value={searchTerm}
           onChange={e => setSearchTerm(e.target.value)}
         />
@@ -477,38 +494,38 @@ function MatchHistory({ matches, team, onEdit, onDelete, searchTerm, setSearchTe
         {filteredMatches.map(match => {
           const isWin = parseInt(match.ourScore) > parseInt(match.opponentScore);
           return (
-            <div key={match.id} className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 relative overflow-hidden">
-              <div className={`absolute left-0 top-0 bottom-0 w-2 ${isWin ? 'bg-green-500' : 'bg-red-400'}`}></div>
+            <div key={match.id} className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 relative overflow-hidden group">
+              <div className={`absolute left-0 top-0 bottom-0 w-3 ${isWin ? 'bg-green-500' : 'bg-red-400'}`}></div>
               <div className="flex justify-between items-start">
                 <div>
-                  <h3 className="text-xl font-black text-slate-800">vs {match.opponent}</h3>
-                  <div className="flex items-center gap-3 mt-1 text-slate-400 font-bold text-[10px] uppercase">
-                    <span className="flex items-center"><Calendar className="w-3 h-3 mr-1" /> {match.date}</span>
-                    <span className="flex items-center"><MapPin className="w-3 h-3 mr-1" /> {match.location}</span>
+                  <h3 className="text-2xl font-black text-slate-800 tracking-tight uppercase">vs {match.opponent}</h3>
+                  <div className="flex items-center gap-4 mt-2 text-slate-400 font-black text-[10px] uppercase tracking-widest">
+                    <span className="flex items-center"><Calendar className="w-3 h-3 mr-1.5" /> {match.date}</span>
+                    <span className="flex items-center"><MapPin className="w-3 h-3 mr-1.5" /> {match.location}</span>
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="text-2xl font-black text-slate-800">{match.ourScore} - {match.opponentScore}</div>
-                  <div className={`text-[10px] font-black uppercase ${isWin ? 'text-green-600' : 'text-slate-400'}`}>{isWin ? 'Win' : 'Loss/Draw'}</div>
+                  <div className="text-3xl font-black text-slate-800 tracking-tighter">{match.ourScore} - {match.opponentScore}</div>
+                  <div className={`text-[10px] font-black uppercase tracking-widest mt-1 ${isWin ? 'text-green-600' : 'text-slate-300'}`}>{isWin ? 'OORWINNING' : 'VERLOOR/GELYK'}</div>
                 </div>
               </div>
               
               {match.scorers?.length > 0 && (
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-6 flex flex-wrap gap-2">
                   {match.scorers.map((s, idx) => (
-                    <span key={idx} className="bg-slate-50 px-2 py-1 rounded text-[10px] font-bold text-slate-600 border border-slate-100">
-                      {s.name} ({s.tries}T {s.points > 0 ? `+${s.points}P` : ''})
+                    <span key={idx} className="bg-slate-50 px-3 py-1.5 rounded-xl text-[10px] font-black text-slate-600 uppercase tracking-wide border border-slate-100 shadow-sm">
+                      {s.name} <span className="text-slate-300 ml-1">({s.tries}T)</span>
                     </span>
                   ))}
                 </div>
               )}
 
-              <div className="flex justify-end gap-3 mt-4 pt-4 border-t border-slate-50">
-                <button onClick={() => onEdit(match)} className="flex items-center gap-1 text-xs font-bold text-slate-400 hover:text-blue-600">
-                  <Edit3 className="w-4 h-4" /> EDIT
+              <div className="flex justify-end gap-6 mt-6 pt-6 border-t border-slate-50 opacity-100 md:opacity-0 group-hover:opacity-100 transition-opacity">
+                <button onClick={() => onEdit(match)} className="flex items-center gap-1.5 text-[10px] font-black text-slate-400 hover:text-blue-600 uppercase tracking-widest transition-colors">
+                  <Edit3 className="w-4 h-4" /> WYSIG
                 </button>
-                <button onClick={() => onDelete(match.id)} className="flex items-center gap-1 text-xs font-bold text-slate-400 hover:text-red-500">
-                  <Trash2 className="w-4 h-4" /> DELETE
+                <button onClick={() => onDelete(match.id)} className="flex items-center gap-1.5 text-[10px] font-black text-slate-400 hover:text-red-500 uppercase tracking-widest transition-colors">
+                  <Trash2 className="w-4 h-4" /> SKRAP
                 </button>
               </div>
             </div>
@@ -521,39 +538,42 @@ function MatchHistory({ matches, team, onEdit, onDelete, searchTerm, setSearchTe
 
 function StatsTable({ team, playerStats }) {
   return (
-    <div className="space-y-4">
-      <div className="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden">
-        <div className={`${team.color} p-6 text-white text-center`}>
-          <p className="text-xs font-black uppercase tracking-widest opacity-80 mb-1">Season Rankings</p>
-          <h2 className="text-3xl font-black tracking-tight">PLAYER LEADERBOARD</h2>
+    <div className="space-y-6">
+      <div className="bg-white rounded-[2.5rem] shadow-xl border border-slate-100 overflow-hidden">
+        <div className={`${team.color} p-8 text-white text-center relative overflow-hidden`}>
+          <div className="relative z-10">
+            <p className="text-[10px] font-black uppercase tracking-[0.4em] opacity-60 mb-2">Seisoen Ranglys</p>
+            <h2 className="text-4xl font-black tracking-tighter uppercase">{team.nickname} HEROES</h2>
+          </div>
+          <Trophy className="w-24 h-24 absolute -right-4 -bottom-4 opacity-10" />
         </div>
         
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="bg-slate-50 text-left">
-                <th className="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Player</th>
-                <th className="px-4 py-4 text-[10px] font-black text-slate-400 uppercase text-center tracking-widest">GP</th>
-                <th className="px-4 py-4 text-[10px] font-black text-slate-400 uppercase text-center tracking-widest">Tries</th>
-                <th className="px-6 py-4 text-[10px] font-black text-slate-400 uppercase text-center tracking-widest">Total Pts</th>
+              <tr className="bg-slate-50 text-left border-b border-slate-100">
+                <th className="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Speler</th>
+                <th className="px-4 py-5 text-[10px] font-black text-slate-400 uppercase text-center tracking-widest">WDS</th>
+                <th className="px-4 py-5 text-[10px] font-black text-slate-400 uppercase text-center tracking-widest">DRIEË</th>
+                <th className="px-8 py-5 text-[10px] font-black text-slate-400 uppercase text-center tracking-widest">PUNTE</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-50">
               {playerStats.length > 0 ? (
                 playerStats.map((player, idx) => (
                   <tr key={player.name} className="hover:bg-slate-50/50 transition-colors">
-                    <td className="px-6 py-5">
-                      <div className="flex items-center gap-3">
-                        <span className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-black ${idx === 0 ? 'bg-yellow-100 text-yellow-700' : idx === 1 ? 'bg-slate-200 text-slate-600' : 'bg-slate-100 text-slate-400'}`}>
+                    <td className="px-8 py-6">
+                      <div className="flex items-center gap-4">
+                        <span className={`w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-black shadow-inner ${idx === 0 ? 'bg-yellow-100 text-yellow-700' : idx === 1 ? 'bg-slate-200 text-slate-600' : 'bg-slate-100 text-slate-400'}`}>
                           {idx + 1}
                         </span>
-                        <span className="font-black text-slate-800 text-sm">{player.name}</span>
+                        <span className="font-black text-slate-800 uppercase text-sm tracking-wide">{player.name}</span>
                       </div>
                     </td>
-                    <td className="px-4 py-5 text-center font-bold text-slate-400 text-xs">{player.matchesPlayed}</td>
-                    <td className="px-4 py-5 text-center font-bold text-slate-800 text-sm">{player.tries}</td>
-                    <td className="px-6 py-5 text-center">
-                      <span className={`px-4 py-1.5 rounded-full text-xs font-black text-white shadow-sm ${team.color}`}>
+                    <td className="px-4 py-6 text-center font-bold text-slate-400 text-xs">{player.matchesPlayed}</td>
+                    <td className="px-4 py-6 text-center font-black text-slate-800 text-sm">{player.tries}</td>
+                    <td className="px-8 py-6 text-center">
+                      <span className={`px-5 py-2 rounded-2xl text-xs font-black text-white shadow-lg ${team.color} tracking-wider`}>
                         {player.totalPoints}
                       </span>
                     </td>
@@ -561,10 +581,10 @@ function StatsTable({ team, playerStats }) {
                 ))
               ) : (
                 <tr>
-                  <td colSpan="4" className="px-6 py-20 text-center">
-                    <div className="flex flex-col items-center text-slate-300">
-                      <Users className="w-12 h-12 mb-2" />
-                      <p className="font-bold">No player stats recorded yet.</p>
+                  <td colSpan="4" className="px-6 py-24 text-center">
+                    <div className="flex flex-col items-center text-slate-200">
+                      <Users className="w-16 h-16 mb-4" />
+                      <p className="font-black uppercase tracking-widest text-sm">Geen data beskikbaar nie</p>
                     </div>
                   </td>
                 </tr>
@@ -574,12 +594,10 @@ function StatsTable({ team, playerStats }) {
         </div>
       </div>
       
-      <div className="bg-blue-50 p-4 rounded-2xl border border-blue-100">
-        <p className="text-[10px] text-blue-800 font-bold uppercase mb-1 flex items-center gap-1">
-           Scoring Rule
-        </p>
-        <p className="text-xs text-blue-700 leading-relaxed">
-          Tries are worth 5 points. "Other Points" (Conversions/Penalties) are added manually. Total = (Tries x 5) + Other.
+      <div className="bg-blue-900 rounded-3xl p-6 text-white shadow-lg border border-white/10">
+        <p className="text-[10px] font-black uppercase tracking-[0.3em] text-white/40 mb-2">REËLS VIR PUNTE</p>
+        <p className="text-xs font-bold leading-relaxed text-white/80">
+          Drieë = 5 Punte elk. Alle skoppunte (doelskoppe/strafskoppe) moet as "Ekstra Punte" bygevoeg word.
         </p>
       </div>
     </div>
@@ -592,10 +610,10 @@ function NavButton({ active, onClick, icon, label, team }) {
       onClick={onClick}
       className={`flex flex-col items-center gap-1 transition-all ${active ? team.text : 'text-slate-400'}`}
     >
-      <div className={`${active ? 'scale-110 -translate-y-1' : ''} transition-all duration-300`}>
+      <div className={`transition-all duration-500 ${active ? 'scale-125 -translate-y-2' : ''}`}>
         {React.cloneElement(icon, { size: 22, strokeWidth: active ? 3 : 2 })}
       </div>
-      <span className="text-[9px] font-black uppercase tracking-widest">{label}</span>
+      <span className="text-[9px] font-black uppercase tracking-[0.2em]">{label}</span>
     </button>
   );
 }
