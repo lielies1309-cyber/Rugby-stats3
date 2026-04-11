@@ -162,7 +162,7 @@ export default function App() {
               <Trophy className="w-12 h-12 text-yellow-500" />
             </div>
             <h1 className="text-4xl font-black text-slate-800 tracking-tight">Rugby Stats3</h1>
-            <p className="text-slate-500 mt-2 font-medium">Kies jou span om te begin</p>
+            <p className="text-slate-500 mt-2 font-medium uppercase tracking-widest text-[10px]">Kies jou span om te begin</p>
           </div>
 
           <div className="grid gap-4 w-full">
@@ -206,7 +206,7 @@ export default function App() {
           </button>
           <div className="text-center">
             <h1 className="text-sm font-black uppercase tracking-widest">{selectedTeam.name}</h1>
-            <p className="text-[10px] font-bold opacity-80 uppercase">{selectedTeam.nickname}</p>
+            <p className="text-[10px] font-bold opacity-80 uppercase tracking-tighter">{selectedTeam.nickname}</p>
           </div>
           <div className="w-8"></div>
         </div>
